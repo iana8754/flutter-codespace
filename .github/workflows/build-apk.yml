@@ -26,7 +26,13 @@ jobs:
       - name: Build release APK
         env:
           MAPKIT_API_KEY: ${{ secrets.MAPKIT_API_KEY }}
-        run: flutter build apk --release --dart-define=MAPKIT_API_KEY=$MAPKIT_API_KEY
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: >
+          flutter build apk --release
+          --dart-define=MAPKIT_API_KEY=$MAPKIT_API_KEY
+          --dart-define=SUPABASE_URL=$SUPABASE_URL
+          --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
 
       - uses: actions/upload-artifact@v4
         with:

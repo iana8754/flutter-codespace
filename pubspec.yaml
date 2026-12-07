@@ -36,6 +36,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   yandex_maps_mapkit: ^4.45.0
   geolocator: ^14.1.2
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
